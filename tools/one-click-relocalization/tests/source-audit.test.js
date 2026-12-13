@@ -364,7 +364,8 @@ test('repair logging unlinks existing entries and retains one exclusively create
     ['exclusive new log creation', '[IO.FileMode]::CreateNew'],
     ['retained stream writer', '$script:LogWriter = [IO.StreamWriter]::new'],
   ]);
-  assertOrdered(repair, [
+  const normalizedRepair = repair.replace(/\r\n/g, '\n');
+  assertOrdered(normalizedRepair, [
     ['repair try block', 'try {\n    Initialize-RepairLog'],
     ['first repair log write', "Write-RepairLog '开始检查 Antigravity 汉化状态。'"],
   ]);
