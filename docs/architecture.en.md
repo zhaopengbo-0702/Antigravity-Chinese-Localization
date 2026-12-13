@@ -42,7 +42,7 @@ This document is dedicated to developers and contributors interested in the inne
 In dynamic AI workstation workflows, a single UI render may involve thousands of text nodes. Excessive overhead in the localization engine would block the browser main thread and cause visible frame drops.
 
 ### 1. Precompiled Map Hash Lookups
-- **Legacy Issue**: Previous community versions iterated over the entire dictionary (originally 1,300+ keys, now `6,403` keys) via `for...in` loops on misses, degrading lookup complexity to $O(N)$.
+- **Legacy Issue**: Previous community versions iterated over the entire dictionary (originally 1,300+ keys, now `6,406` keys) via `for...in` loops on misses, degrading lookup complexity to $O(N)$.
 - **Solution**: At startup, all zero-duplicate keys are compiled into `lowerDictionary = new Map()`. Lookups execute via `dictionary[core] || lowerDictionary.get(core.toLowerCase())`, reducing lookup time strictly to $O(1)$.
 
 ### 2. ASCII Short-Circuit (Fast Path)

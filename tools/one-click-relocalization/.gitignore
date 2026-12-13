@@ -1,0 +1,72 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+credentials.*
+
+# Logs, transcripts, diagnostics, and crash data
+*.log
+*.trace
+*.dmp
+*.stackdump
+PowerShell_transcript.*.txt
+logs/
+diagnostics/
+
+# Windows shortcuts and local launchers
+*.lnk
+
+# Official/community ASAR files and derived packages
+*.asar
+*.asar.*
+*.ready
+extracted/
+unpacked/
+third-party-assets/
+vendor-assets/
+release-assets/
+
+# Backups and replacement staging files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+app.asar.before-localization-*
+app.asar.localization-new
+*.writing
+
+# Downloads, caches, temporary files, and local state
+downloads/
+cache/
+.cache/
+tmp/
+temp/
+.tmp/
+state/
+.state/
+.local-state/
+local-state/
+AntigravityLocalizationRepair/
+*.state
+*.local
+*.tmp
+*.temp
+*.partial
+*.download
+
+# Package, test, and coverage output
+node_modules/
+coverage/
+dist/
+
+# Editor and operating-system state
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

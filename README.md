@@ -15,11 +15,13 @@ Antigravity 深度汉化与高性能本地化补丁程序
 
 专为 **Google Antigravity v2.40.0+** 打造的高性能、非破坏性深度中文汉化补丁，由 **[`antigravity-cn-community`](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)** 社区联合维护：
 
-- **全链路深度覆盖**：`6,403` 条零重复词典 + `770` 组首词分桶动态规则 + 原生主进程补丁，完整适配新版模式化模型选择器、工作区/本地 Chrome 实时浏览器与桌面子智能体实时观看、项目邀请弹窗、组织策略与插件跨端同步、排队消息拖拽与回退步骤、24 小时制自动化日程、ABFS 工作区、会话派生（Fork）、Settings Search 中文联想及 PixelBots。
+- **全链路深度覆盖**：`6,406` 条零重复词典 + `770` 组首词分桶动态规则 + 原生主进程补丁，完整适配新版模式化模型选择器、工作区/本地 Chrome 实时浏览器与桌面子智能体实时观看、项目邀请弹窗、组织策略与插件跨端同步、排队消息拖拽与回退步骤、24 小时制自动化日程、ABFS 工作区、会话派生（Fork）、Settings Search 中文联想及 PixelBots。
 - **绝对物理免疫**：仅改写叶子 `TextNode`（`168 万次/秒` 基准吞吐、未命中长文 `4.24x` 加速），对代码编辑器、10 类文件/目录选择器、用户输入、AI 回复 Markdown 正文、HTML 产物评论、项目邀请名/智能体名/回退摘要/活跃对话列表、模型原名与思考链零侵入。
-- **官方瘦身与强校验**：严格对齐官方瘦身打包规格（`v2.40.0` 正式包 `9.28 MiB` / 当前 `master` `9.29 MiB`，自动 `--unpack icon.ico`），内置环境变量与 Windows/macOS 系统代理 HTTP `CONNECT` 隧道、流式局部 ASAR 检测、补丁与脚本更新解耦、版本匹配防白屏门禁、双轨备份还原与 `89/89` 组三端 CI 回归守护。
+- **官方瘦身与强校验**：严格对齐官方瘦身打包规格（`v2.40.0` 正式包 `9.28 MiB` / 当前 `master` `9.30 MiB`，自动 `--unpack icon.ico`），内置环境变量与 Windows/macOS 系统代理 HTTP `CONNECT` 隧道、流式局部 ASAR 检测、补丁与脚本更新解耦、版本匹配防白屏门禁、双轨备份还原与 `91/91` 组三端 CI 回归守护。
 
 > [下载最新 Release](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/latest) · [快速安装](#快速安装指南) · [核心特性](#核心特性一览) · [社区讨论 (Discussions)](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/discussions) · [问题反馈 (Issues)](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/issues)
+
+> **本 fork 新增：桌面“一键重新汉化”**。完整解压仓库或 Release 的 `default.zip` 后，双击根目录 **`安装一键重新汉化快捷方式.bat`**，即可在桌面安装一个可审计、可回滚的入口。它会在官方更新覆盖汉化后，按本机版本下载完全匹配的社区 Release，执行 API digest + `SHA256SUMS.txt` + 本地文件三方校验、ASAR 内部版本校验、备份、原子替换与失败回滚。源码、测试和安全边界见 [`tools/one-click-relocalization/`](tools/one-click-relocalization/)；不会把日志、快捷方式或本机路径提交到仓库。
 
 ---
 
@@ -44,8 +46,10 @@ Antigravity 深度汉化与高性能本地化补丁程序
 1. **图形化控制中心（免 Node.js 也能用）**：
    - 下载 Release 中的 **`default.zip`** 并**完整解压到本地文件夹**（内置 `app.asar.ready`）；
    - 双击 **`打开汉化控制中心.bat`**（原「双击运行汉化.bat」）：有 Node.js 时自动打开本地控制中心（`http://127.0.0.1:3388`）；无 Node.js 时无缝切入离线安全模式，自动核对版本、备份原版并完成汉化（已汉化时按 `R` 可一键离线还原英文原版）。
-2. **官方更新后一键恢复**：双击 **`一键更新汉化.bat`**（内置版本校验防跨版本白屏）。
-3. **手动覆盖**：确认 Release 明确支持当前客户端版本后，退出 Antigravity，备份 `%LOCALAPPDATA%\Programs\antigravity\resources\app.asar`，再用下载的匹配 `app.asar` 覆盖并重启。
+2. **安装桌面“一键重新汉化”入口（推荐）**：完整解压后双击根目录 **`安装一键重新汉化快捷方式.bat`**。以后官方更新覆盖汉化时，双击桌面“反重力一键重新汉化”即可在线获取与本机版本完全匹配的社区 Release，三方校验后备份、替换并回滚；运行日志保存在 `%LOCALAPPDATA%\AntigravityLocalizationRepair\repair.log`，请勿公开上传。
+3. **临时一键恢复**：不安装桌面入口时，可双击 **`一键更新汉化.bat`**（内置版本校验防跨版本白屏）。
+4. **检查、无重启与卸载**：在 `tools\one-click-relocalization` 中执行 `Repair-AntigravityLocalization.ps1 -CheckOnly -SkipPause` 可只检查而不关闭或修改客户端；加 `-NoRestart` 可修复后不自动重启。双击根目录 **`卸载一键重新汉化快捷方式.bat`** 只移除快捷方式与受管部署源码，不删除 Antigravity、当前汉化、备份或日志。完整命令见[工具说明](tools/one-click-relocalization/README.md#检查运行与卸载)。
+5. **手动覆盖**：确认 Release 明确支持当前客户端版本后，退出 Antigravity，备份 `%LOCALAPPDATA%\Programs\antigravity\resources\app.asar`，再用下载的匹配 `app.asar` 覆盖并重启。
 
 <details>
 <summary>展开查看控制中心安全替换、SHA-256 去重备份与命令行速查</summary>
@@ -106,11 +110,11 @@ node localize.js --now # 或无头命令行直接部署
 
 | 维度 | 指标与能力 | 核心亮点 |
 | :--- | :--- | :--- |
-| **全景交互覆盖** | `6,403` 词条 + `770` 组动态规则 | 覆盖新版模式化模型选择器、工作区/本地 Chrome 实时浏览器、项目邀请、组织策略与插件同步、24 小时制自动化日程、排队拖拽与回退步骤、会话派生（Fork）、新版置顶侧栏与 `Settings Search`、个人 Gemini API 密钥、合并 `Request Review`、5 小时限流、桌面控制视图、PixelBots 与 `Swarm` 多智能体侧栏。 |
+| **全景交互覆盖** | `6,406` 词条 + `770` 组动态规则 | 覆盖新版模式化模型选择器、工作区/本地 Chrome 实时浏览器、项目邀请、组织策略与插件同步、24 小时制自动化日程、排队拖拽与回退步骤、会话派生（Fork）、新版置顶侧栏与 `Settings Search`、个人 Gemini API 密钥、合并 `Request Review`、5 小时限流、桌面控制视图、PixelBots 与 `Swarm` 多智能体侧栏。 |
 | **绝对物理免疫** | 叶子 `TextNode` 级 React 安全 | 严格免疫 Monaco 代码编辑器、10 类文件与目录选择器、Diff 视图、`INPUT`/`TEXTAREA`、用户气泡、AI 回复 Markdown 正文（`[data-markdown-root]`）、HTML 产物评论、模型自定义名、活跃对话列表、项目邀请名、回退摘要、排队正文与侧栏智能体名；模型原名与思考链保持原生英文。 |
 | **极致算力调度** | `168 万次/秒` · 长文 `4.24x` 提速 | 解耦 `src/dictionary.js` 与 `src/dom-translator.js`，前置 `O(1)` 哈希查找、`DYNAMIC_PREFIX_BUCKETS` 首词分桶、`WeakMap` 文本/属性双记忆化与 `longMissCache`、ASCII 纯中文短路、DOM 祖先剪枝、`queueMicrotask` 帧聚合与 `118` 词 `coreWords` 防夹生守卫。 |
 | **安全与轻量打包** | 约 `9.29 MiB` 官方瘦身规格 | 控制中心强制绑定 `127.0.0.1` + 一次性 CSRF 鉴权，支持系统代理/环境变量 HTTP `CONNECT` 端到端 TLS 隧道、Material 3 二态主题、补丁/脚本更新解耦与增量日志轮询；流式局部 ASAR 检测 + 按文件批处理注入 I/O；`--unpack icon.ico` 与 `--unpack-dir` 排除外置解包依赖，零体积膨胀。 |
-| **自动化质量门禁** | `89/89` 组 TDD + 三端 CI | 覆盖长对话零回流、AI 正文隔离、文件目录名与 `v2.40.0` 用户内容防误译、组合句与无障碍标签、代理隧道与主进程沙盒、AST 语法门禁、纯语料导出与 Windows 无 Node 离线桥接验证。 |
+| **自动化质量门禁** | `91/91` 组 TDD + 三端 CI | 覆盖长对话零回流、AI 正文隔离、文件目录名与 `v2.40.0` 用户内容防误译、组合句与无障碍标签、代理隧道、ASAR 恶意输入、一键修复安全门禁、AST 语法、纯语料导出与 Windows 无 Node 离线桥接验证。 |
 
 ---
 
@@ -142,7 +146,7 @@ node localize.js --apply-only
 
 ```text
 [ 模块化构建层: src/ ]
-  • src/dictionary.js (6,403 零重复词典 + 118 实词库)
+  • src/dictionary.js (6,406 零重复词典 + 118 实词库)
   • src/dom-translator.js (770 组首词分桶动态规则 + 实时翻译引擎)
   • src/build-injection.js & localize.js (按文件批处理注入 I/O 与载荷校验)
   • src/http-security.js & src/backup-utils.js (127.0.0.1 鉴权与流式局部 ASAR 双轨校验)
@@ -273,3 +277,5 @@ git clone --depth=1 https://github.com/antigravity-cn-community/Antigravity-Chin
 ## 开源许可
 
 本项目采用 [MIT License](LICENSE) 许可协议。
+
+其中原创汉化源码、词典、控制中心及一键修复工具按各自目录声明提供；Google Antigravity 客户端、`app.asar.ready`、`extracted/` 中的 Google/第三方内容及社区 Release 资产不因根目录 MIT 许可而被重新授权。详见根目录 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) 与 [`tools/one-click-relocalization/THIRD_PARTY_NOTICES.md`](tools/one-click-relocalization/THIRD_PARTY_NOTICES.md)。

@@ -7,6 +7,11 @@ This document tracks all version releases, core architecture adaptations, and fe
 <a id="unreleased-master"></a>
 ## Unreleased (master) — Control Center System/Env Proxy Tunneling, macOS v2.40.0 Signed Launch Fix & Settings Search/Schedule Refinements (Fixes #160, PR #159 `@Muzhen2000`, PR #158 `@renayorha`)
 
+### 0. Full Localization + Desktop One-Click Relocalization (this fork)
+- **Integrated open-source distribution**: Preserves the complete dictionary, Control Center, ready archive, history, and contributor attribution while adding `tools/one-click-relocalization/`, root setup/removal launchers, and Release ZIP integration.
+- **Fail-closed safety gates**: Exact Release matching, three-way SHA-256, internal ASAR version, process executable-path and reparse-point checks, a managed install manifest, staged re-verification, and rollback hash validation; no `.lnk`, logs, downloaded ASAR files, or machine state are committed.
+- **Synchronized copy additions**: Adds three data-task suggestions for BigQuery anomaly checks, spreadsheet dashboards, and retention cohorts, with `app.asar.ready` rebuilt to match source.
+
 ### 1. Zero-Dependency System & Environment Proxy Support for Updates (Fixes Issue #160)
 - **Automatic Proxy Discovery**: Added `src/proxy-https.js` and wired it into `release-manager.js`, resolving `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` (honoring `NO_PROXY` and gracefully skipping unsupported `socks5://` values to fall through to HTTP/OS proxies) with automatic fallback to **Windows System Proxy** (`HKCU\...\Internet Settings` `ProxyEnable` / `ProxyServer` / `ProxyOverride`, 15s cache, single and per-protocol maps) and **macOS System Proxy** (`scutil --proxy`) — fixing slow direct GitHub downloads when Clash or similar tools run in System Proxy mode.
 - **HTTP `CONNECT` Tunnel with End-to-End TLS Enforcement**: Establishes tunnels via native `http.request({ method: 'CONNECT' })` followed by `tls.connect({ rejectUnauthorized: true })` directly against the GitHub host (preserving `[C-09]` TLS verification even if `NODE_TLS_REJECT_UNAUTHORIZED=0`, strictly isolating `Proxy-Authorization` from GitHub `Authorization`), with clear Chinese error diagnostics and full offline tunnel integration tests in `tests/proxy-https.test.js`.

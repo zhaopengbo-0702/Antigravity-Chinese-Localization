@@ -1,0 +1,14 @@
+[
+  {
+    "source": "Check a BigQuery table for anomalies",
+    "target": "检查 BigQuery 数据表中的异常"
+  },
+  {
+    "source": "Build a dashboard from my sheet",
+    "target": "根据我的电子表格构建仪表板"
+  },
+  {
+    "source": "Analyze user trends and retention cohorts",
+    "target": "分析用户趋势和留存群组"
+  }
+]

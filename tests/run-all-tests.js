@@ -95,6 +95,8 @@ const tests = [
   'proxy-https.test.js',
   'release-manager.test.js',
   'control-center-ui.test.js',
+  '../tools/one-click-relocalization/tests/patch-asar.test.js',
+  '../tools/one-click-relocalization/tests/source-audit.test.js',
 ];
 
 console.log(`================ 全套 TDD 回归测试套件 (${tests.length} 组) ================\n`);

@@ -1,0 +1,13 @@
+{
+  "name": "antigravity-one-click-relocalization",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auditable Windows one-click repair launcher for Antigravity Chinese localization",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}

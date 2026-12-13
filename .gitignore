@@ -9,6 +9,7 @@ app.asar.temp*
 .DS_Store
 Thumbs.db
 *.log
+*.lnk
 release-assets/*
 !release-assets/*.js
 

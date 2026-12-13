@@ -23,16 +23,20 @@ const ITEMS_TO_ZIP = [
   'tests',
   'docs/architecture.md',
   'docs/architecture.en.md',
+  'tools/one-click-relocalization',
   '.github/workflows/ci.yml',
   '一键更新汉化.bat',
   '一键更新汉化.command',
   '打开汉化控制中心.bat',
+  '安装一键重新汉化快捷方式.bat',
+  '卸载一键重新汉化快捷方式.bat',
   '运行汉化.sh',
   'README.md',
   'README.en.md',
   'CHANGELOG.md',
   'CHANGELOG.en.md',
-  'LICENSE'
+  'LICENSE',
+  'THIRD_PARTY_NOTICES.md'
 ];
 
 const OPTIONAL_ITEMS = new Set([
@@ -319,6 +323,9 @@ ${extracted.body}
 
 ## 快速使用
 
+- **安装桌面“一键重新汉化”入口（Windows，推荐）**：完整解压 \`default.zip\`，双击根目录 \`安装一键重新汉化快捷方式.bat\`。以后官方更新覆盖汉化时，双击桌面“反重力一键重新汉化”即可下载与本机版本完全匹配的社区 Release，经 GitHub API digest、\`SHA256SUMS.txt\` 与下载文件三方 SHA-256 校验后备份并替换。日志位于 \`%LOCALAPPDATA%\\AntigravityLocalizationRepair\\repair.log\`，请勿公开上传。
+- **只检查 / 修复后不重启（Windows）**：在 \`tools/one-click-relocalization/\` 中运行 \`powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./scripts/Repair-AntigravityLocalization.ps1 -CheckOnly -SkipPause\` 可只做下载、版本与校验检查；将参数改为 \`-NoRestart\` 可修复后不自动重启。
+- **卸载桌面入口（Windows）**：双击根目录 \`卸载一键重新汉化快捷方式.bat\`。它只移除快捷方式与受管部署源码，不删除 Antigravity、当前汉化、备份或 \`repair.log\`。
 - **Windows 一键恢复 / 安装（含无 Node.js 离线还原）**：解压 \`default.zip\`（或将 \`app.asar.ready\` 与 \`一键更新汉化.bat\` 放在同一目录），双击运行 \`一键更新汉化.bat\`（若已汉化且未安装 Node.js，可按提示输入 \`R\` 离线安全还原官方英文版）。
 - **macOS 一键恢复 / 安装**：替换 \`app.asar\` 会使 Google 原始代码签名失效，即使版本匹配也可能提示“已损坏”。需要保留官方签名时，请保留原版。了解影响后，可解压 \`default.zip\` 并运行 \`一键更新汉化.command\`（需要 Node.js 18.18.0 或更高版本）。若替换后无法启动，如需恢复官方签名请用 Google 官方完整安装包覆盖安装；若知情并仍希望本地启动汉化版，可尝试在终端执行 \`xattr -cr "/Applications/Antigravity.app" && codesign --force --deep --sign - "/Applications/Antigravity.app"\`（本地重签无法恢复官方签名且可能重置 TCC 权限）。
 - **macOS 可选中文启动**：若需保留 Google 官方签名，解压 \`default.zip\` 后运行 \`node localize.js --launch-signed\`（需 Node.js 18.18.0 或更高版本）。此模式翻译窗口和插件侧栏，使用时请保持启动窗口打开。

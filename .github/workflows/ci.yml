@@ -11,6 +11,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  powershell-syntax:
+    name: PowerShell Syntax (Windows)
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Parse tracked PowerShell scripts
+        shell: pwsh
+        run: |
+          $scripts = @(git ls-files -- '*.ps1')
+          if ($scripts.Count -eq 0) { throw 'No tracked PowerShell scripts found.' }
+          $failures = @()
+          foreach ($relativePath in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path -LiteralPath $relativePath),
+              [ref]$tokens,
+              [ref]$errors
+            )
+            foreach ($parseError in $errors) {
+              $failures += "$relativePath`:$($parseError.Extent.StartLineNumber): $($parseError.Message)"
+            }
+          }
+          if ($failures.Count -gt 0) {
+            $failures | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+          Write-Host "PowerShell syntax check passed for $($scripts.Count) script(s)."
+
   verify:
     name: Test & Verify (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

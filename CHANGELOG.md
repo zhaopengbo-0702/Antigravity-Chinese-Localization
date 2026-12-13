@@ -7,6 +7,11 @@
 <a id="unreleased-master"></a>
 ## Unreleased (master) — 控制中心系统代理/环境变量隧道、macOS v2.40.0 免改包适配与设置改搜/自动化日程精修（修复 #160，整合 PR #159 `@Muzhen2000`、PR #158 `@renayorha`）
 
+### 0. 完整汉化 + 桌面一键重新汉化（本 fork）
+- **一体化开源发布**：保留完整汉化词典、控制中心、预编译包、历史与贡献归属，并新增 `tools/one-click-relocalization/`、根目录安装/卸载入口和 Release ZIP 打包集成；官方更新覆盖汉化后可从桌面一键恢复。
+- **安全门禁**：固定版本 Release、三方 SHA-256、ASAR 内部版本、同名进程可执行路径、重解析点、受管安装清单、暂存二次哈希与失败回滚复验；不提交 `.lnk`、日志、下载 ASAR 或本机状态。
+- **补译同步**：新增 BigQuery 异常检查、电子表格仪表板、用户趋势与留存群组三条任务建议译文，并重建 `app.asar.ready` 保持源码/预编译包一致。
+
 ### 1. 控制中心 GitHub 更新与下载原生代理支持（修复 Issue #160）
 - **零依赖自动识别系统代理与环境变量**：新增 `src/proxy-https.js` 并接入 `release-manager.js`，按优先级读取 `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`（严格遵守 `NO_PROXY` 绕过列表，自动跳过不支持的 `socks5://` 回落到可用 HTTP/系统代理），未配置环境变量时自动读取 **Windows 系统代理**（注册表 `HKCU\...\Internet Settings` 的 `ProxyEnable` / `ProxyServer` / `ProxyOverride`，含 15 秒缓存与单/分协议映射解析）与 **macOS 系统代理**（`scutil --proxy`），彻底解决 Clash 等代理工具开启系统代理模式时控制中心更新下载仍直连缓慢的问题。
 - **HTTP `CONNECT` 隧道与端到端 TLS 强校验**：通过原生 `http.request({ method: 'CONNECT' })` 建立隧道后再向目标 GitHub 域名发起 `tls.connect({ rejectUnauthorized: true })`（严格保持 `[C-09]` 端到端证书校验，`Proxy-Authorization` 与 GitHub `Authorization` 严格隔离不互漏），并提供中文代理握手失败/超时诊断提示；新增 `tests/proxy-https.test.js` 离线全链路隧道与安全回归测试。

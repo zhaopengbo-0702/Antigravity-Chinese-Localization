@@ -15,11 +15,13 @@ Deep Localization & High-Performance Chinese Patch for Google Antigravity
 
 A high-performance, non-destructive deep Chinese localization patch for **Google Antigravity v2.40.0+**, co-maintained by **[`antigravity-cn-community`](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization)**:
 
-- **Full-Stack Coverage**: `6,403` zero-duplicate UI entries + `770` first-token-bucketed dynamic rules + native main-process patches covering the Mode-Based Model Selector, Workspace/Local Chrome Live Browser & Computer Subagent Watch Live, Project Invitations, Org Policies & Cross-Device Plugin Sync, 24-Hour Automation Schedules, Queued Message Drag & Rewind Steps, ABFS Workspaces, Conversation Forking, Settings Search Chinese quick-chips, and PixelBots.
+- **Full-Stack Coverage**: `6,406` zero-duplicate UI entries + `770` first-token-bucketed dynamic rules + native main-process patches covering the Mode-Based Model Selector, Workspace/Local Chrome Live Browser & Computer Subagent Watch Live, Project Invitations, Org Policies & Cross-Device Plugin Sync, 24-Hour Automation Schedules, Queued Message Drag & Rewind Steps, ABFS Workspaces, Conversation Forking, Settings Search Chinese quick-chips, and PixelBots.
 - **Absolute Physical Immunity**: Mutates leaf `TextNode` values only (`1.68M QPS` baseline throughput, `4.24x` long-prose speedup) — zero intrusion into code editors, 10 file/directory picker surfaces, user inputs, AI Markdown chat bodies, HTML artifact comments, project invite/agent names, rewind summaries, active update-modal titles, model names, or thinking chains.
-- **Slim Spec & Version Guard**: Aligned with official slim packaging (`9.28 MiB` on `v2.40.0` release / `9.29 MiB` on `master`, with `--unpack icon.ico`), backed by env & Windows/macOS system proxy HTTP `CONNECT` tunneling, streaming partial ASAR detection, decoupled patch/script update checks, version-match guards, dual-track backups, and `89/89` 3-OS CI regression suites.
+- **Slim Spec & Version Guard**: Aligned with official slim packaging (`9.28 MiB` on `v2.40.0` release / `9.30 MiB` on `master`, with `--unpack icon.ico`), backed by env & Windows/macOS system proxy HTTP `CONNECT` tunneling, streaming partial ASAR detection, decoupled patch/script update checks, version-match guards, dual-track backups, and `91/91` 3-OS CI regression suites.
 
 > [Download Latest Release](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/releases/latest) · [Quick Installation](#quick-installation) · [Core Features](#core-features) · [Discussions](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/discussions) · [Issues & Feedback](https://github.com/antigravity-cn-community/Antigravity-Chinese-Localization/issues)
+
+> **Added in this fork: desktop “One-Click Relocalization.”** After extracting the repository or Release `default.zip`, double-click **`安装一键重新汉化快捷方式.bat`** in the root. The auditable launcher restores localization after official updates by requiring an exact client/Release match, three-way API-digest/manifest/file SHA-256 validation, internal ASAR version validation, backup, atomic replacement, and rollback. Source, tests, and trust boundaries live in [`tools/one-click-relocalization/`](tools/one-click-relocalization/); logs, shortcuts, and machine-specific paths are never committed.
 
 ---
 
@@ -42,8 +44,10 @@ Help me install the Chinese localization patch from https://github.com/antigravi
 1. **Web Dashboard (Works Even Without Node.js)**:
    - Download **`default.zip`** from Releases and **extract it completely to a local folder** (`app.asar.ready` is bundled inside);
    - Double-click **`打开汉化控制中心.bat`** (formerly `双击运行汉化.bat`): opens the local Web Dashboard (`http://127.0.0.1:3388`) when Node.js is installed, or seamlessly switches to **Offline Safe Mode** without Node.js to verify version, back up, and localize (press `R` to restore official English offline if already localized).
-2. **One-Click Recovery After Official Updates**: Double-click **`一键更新汉化.bat`** (built-in version check prevents cross-version white-screen crashes).
-3. **Manual Replacement**: Confirm the Release explicitly matches your exact client version, quit Antigravity, back up `%LOCALAPPDATA%\Programs\antigravity\resources\app.asar`, replace it with the matching `app.asar`, and relaunch.
+2. **Install the Desktop “One-Click Relocalization” Entry (Recommended)**: After extracting the whole package, double-click **`安装一键重新汉化快捷方式.bat`** in the root. After an official update removes localization, use the desktop shortcut to download the exact matching community Release, verify it three ways, back up, replace, and roll back on failure. Its local log is `%LOCALAPPDATA%\AntigravityLocalizationRepair\repair.log`; do not publish it.
+3. **Temporary One-Click Recovery**: If you do not want the desktop entry, double-click **`一键更新汉化.bat`** (its version check prevents cross-version white-screen crashes).
+4. **Check, No-Restart, and Uninstall Modes**: From `tools\one-click-relocalization`, run `Repair-AntigravityLocalization.ps1 -CheckOnly -SkipPause` to validate without stopping or modifying the client, or add `-NoRestart` to skip relaunch after repair. Double-click **`卸载一键重新汉化快捷方式.bat`** in the root to remove only the shortcut and managed deployment source; it keeps Antigravity, the installed localization, backups, and logs. See the [tool guide](tools/one-click-relocalization/README.en.md#requirements-and-commands) for full commands.
+5. **Manual Replacement**: Confirm the Release explicitly matches your exact client version, quit Antigravity, back up `%LOCALAPPDATA%\Programs\antigravity\resources\app.asar`, replace it with the matching `app.asar`, and relaunch.
 
 <details>
 <summary>Expand dashboard safety, SHA-256 backup deduplication & CLI commands</summary>
@@ -104,11 +108,11 @@ node localize.js --now # Or deploy directly via headless CLI
 
 | Area | Metrics & Scope | Highlights |
 | :--- | :--- | :--- |
-| **Full UI & Workflow** | `6,403` entries + `770` rules | Covers Mode-Based Model Selector, Workspace/Local Chrome Live Browser, Project Invitations, Org Policies & Plugin Sync, 24-Hour Automation Schedules, Queued Drag & Rewind Steps, Conversation Forking, Redesigned Pinned Sidebar & `Settings Search`, Personal Gemini API Keys, Consolidated `Request Review`, 5-hour limits, Computer Use View, PixelBots, and `Swarm` sidebars. |
+| **Full UI & Workflow** | `6,406` entries + `770` rules | Covers Mode-Based Model Selector, Workspace/Local Chrome Live Browser, Project Invitations, Org Policies & Plugin Sync, 24-Hour Automation Schedules, Queued Drag & Rewind Steps, Conversation Forking, Redesigned Pinned Sidebar & `Settings Search`, Personal Gemini API Keys, Consolidated `Request Review`, 5-hour limits, Computer Use View, PixelBots, and `Swarm` sidebars. |
 | **Physical Sandbox Guard** | Leaf `TextNode` React Safety | Shields Monaco Editor, 10 file/directory picker surfaces, Diff views, `INPUT`/`TEXTAREA`, user prompts, AI Markdown bodies (`[data-markdown-root]`), HTML artifact comments, custom model names, update-modal conversation titles, project invite/agent names, rewind summaries & queued messages; preserves native English for model names and thinking chains. |
 | **High-Throughput Engine** | `1.68M QPS` · `4.24x` Prose Speedup | Modularized `src/dictionary.js` & `src/dom-translator.js` with `O(1)` Map lookups, `DYNAMIC_PREFIX_BUCKETS` first-token indexing, `WeakMap` text/attribute memoization & `longMissCache`, ASCII bypass, DOM ancestor pruning, `queueMicrotask` batching, and `118`-word `coreWords` anti-Chinglish guards. |
 | **Loopback & Slim Spec** | `~9.29 MiB` official parity | Strictly binds dashboard to `127.0.0.1` with per-process CSRF auth, env/system proxy HTTP `CONNECT` end-to-end TLS tunneling, Material 3 2-state theme, decoupled patch/script update checks, and incremental log polling; streaming partial ASAR detection + batched file I/O patching; `--unpack icon.ico` & `--unpack-dir` match official distribution size. |
-| **TDD Automated Gate** | `89/89` Suites + 3-OS CI | Regressions across long-conversation zero-reflow, AI Markdown, file/dir & `v2.40.0` user-content isolation, combined sentences & accessibility, proxy tunnels & main-process sandboxes, AST syntax, pure corpus export, and zero-Node offline Windows batch bridge. |
+| **TDD Automated Gate** | `91/91` Suites + 3-OS CI | Regressions across long-conversation zero-reflow, AI Markdown, file/dir & `v2.40.0` user-content isolation, combined sentences & accessibility, proxy tunnels, hostile-ASAR rejection, one-click repair safety, AST syntax, pure corpus export, and the zero-Node offline Windows bridge. |
 
 ---
 
@@ -140,7 +144,7 @@ This project is not a simple string replacement script, but an industrial-grade 
 
 ```text
 [ Modular Build Layer: src/ ]
-  • src/dictionary.js (6,403 zero-duplicate entries + 118 coreWords)
+  • src/dictionary.js (6,406 zero-duplicate entries + 118 coreWords)
   • src/dom-translator.js (770 first-token-bucketed rules + live translator)
   • src/build-injection.js & localize.js (batched file I/O patching & validation)
   • src/http-security.js & src/backup-utils.js (127.0.0.1 auth & streaming ASAR checks)
@@ -271,3 +275,5 @@ For complete architectural details on binary trade-offs, history pruning, and dy
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
+
+Project-authored localization source, dictionary, control center, and one-click repair code are provided under their stated licenses. Google Antigravity client files, `app.asar.ready`, Google/third-party content under `extracted/`, and community Release assets are not relicensed by the root MIT file. See the root [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`tools/one-click-relocalization/THIRD_PARTY_NOTICES.md`](tools/one-click-relocalization/THIRD_PARTY_NOTICES.md).
